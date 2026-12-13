@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYCELIUM — The Hidden Science of Fungi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            overflow-x: hidden;
+        }
+
+        .page-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .bg-full {
+            width: 100%;
+            height: auto;
+            display: block;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .overlay-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .block {
+            position: absolute;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Syne', sans-serif;
+        }
+
+        .outlined-header {
+            display: inline-block;
+            border: 0.1vw solid #888;
+            border-radius: 1.2vw;
+            padding: 0.7vw 2.8vw;
+            background: rgba(255, 255, 255, 0.94);
+            font-size: 2.5vw;
+            font-weight: 600;
+            color: #111;
+        }
+
+        /* 1. HERO */
+        .hero-title { top: 1.35%; left: 5%; color: #111; }
+        .hero-title h1 { font-size: 5.5vw; font-weight: 600; letter-spacing: 0.04em; line-height: 1; }
+        .hero-title p { font-family: 'Syne', sans-serif; font-size: 1.9vw; margin-top: 0.5vw; color: #222; }
+
+        .hero-pills { top: 4.5%; right: 4.5%; width: 28vw; display: flex; flex-direction: column; gap: 0.85vw; }
+        .hero-pills a {
+            display: block; text-align: center; padding: 0.8vw 1.6vw;
+            background: rgba(255, 255, 255, 0.92); border: 0.1vw solid #777;
+            border-radius: 2.5vw; color: #111; text-decoration: none;
+            font-size: 1.3vw; font-weight: 500;
+        }
+        .hero-pills a:hover { background: #111; color: #fff; }
+
+        /* 2. INTRO */
+        .intro-block { top: 8.85%; left: 4.5%; width: 91%; color: #111; }
+        .intro-block h2 { font-size: 2.35vw; margin-bottom: 1.3vw; }
+        .intro-block .top-text { font-size: 1.38vw; line-height: 1.5; margin-bottom: 1.8vw; }
+        .intro-block .left-text { width: 47%; font-size: 1.38vw; line-height: 1.55; }
+        .intro-block .left-text p { margin-bottom: 1.2vw; }
+
+        /* 3. UNDERGROUND */
+        .underground-block { top: 17.0%; left: 4.5%; width: 53%; color: #f2f2f2; }
+        .underground-block h2 { font-size: 2.8vw; margin-bottom: 1.5vw; }
+        .underground-block h3 { font-size: 2.0vw; margin-top: 1.9vw; margin-bottom: 0.9vw; }
+        .underground-block p { font-size: 1.35vw; line-height: 1.52; margin-bottom: 1.1vw; color: #e4e4e4; }
+
+        /* 4. SCIENTIFIC RESEARCH (Збільшено шрифт та інтервали під розмір білих карток) */
+        .research-title { top: 24.45%; left: 0; width: 100%; text-align: center; color: #fff; font-size: 3.0vw; }
+        .rc-box {
+            width: 39.2%;
+            color: #111;
+            font-size: 1.44vw;
+            line-height: 1.54;
+        }
+        .rc-box h4 {
+            font-size: 1.76vw;
+            font-weight: 600;
+            margin-bottom: 1.1vw;
+            line-height: 1.32;
+        }
+        .rc-box p {
+            margin-bottom: 1.0vw;
+        }
+        .rc-1 { top: 26.6%; left: 7.7%; }
+        .rc-2 { top: 26.6%; left: 53.1%; }
+        .rc-3 { top: 33.85%; left: 7.7%; }
+        .rc-4 { top: 33.85%; left: 53.1%; }
+
+        /* 5. HOW MUSHROOMS HELP NATURE */
+        .nature-block { top: 44.15%; left: 4.5%; width: 91%; color: #111; }
+        .nature-top { text-align: center; max-width: 78vw; margin: 0 auto 1.8vw; }
+        .nature-top h2 { font-size: 2.8vw; margin-bottom: 1vw; }
+        .nature-top p { font-size: 1.38vw; line-height: 1.5; }
+        .nature-left { width: 48%; font-size: 1.32vw; line-height: 1.5; }
+        .nature-left p { margin-bottom: 1.15vw; }
+
+        /* 6. MEDICINE */
+        .medicine-title { top: 51.4%; left: 0; width: 100%; text-align: center; }
+        .medicine-body { top: 53.0%; left: 4.5%; width: 75%; color: #111; font-size: 1.32vw; line-height: 1.5; }
+        .medicine-body p { margin-bottom: 1.0vw; }
+        .medicine-body ul { margin: 0.7vw 0 1vw 1.8vw; }
+        .medicine-body li { margin-bottom: 0.4vw; }
+
+        /* 7. BIOTECHNOLOGY */
+        .biotech-title { top: 60.5%; left: 4.5%; }
+        .biotech-body { top: 62.1%; left: 4.5%; width: 88%; color: #111; font-size: 1.32vw; line-height: 1.52; }
+        .biotech-body p { margin-bottom: 1.15vw; }
+
+        /* 8. UNUSUAL PROPERTIES (Звужено ширину, щоб не торкатися краю картки, і збільшено шрифт) */
+        .unusual-title { top: 69.85%; left: 0; width: 100%; text-align: center; font-size: 2.9vw; color: #111; }
+        .uc-box {
+            width: 21.8%;
+            color: #f0f0f0;
+            font-size: 1.44vw;
+            line-height: 1.56;
+        }
+        .uc-box h4 {
+            color: #fff;
+            font-size: 1.68vw;
+            font-weight: 600;
+            margin-bottom: 0.9vw;
+            line-height: 1.28;
+        }
+        .uc-1 { top: 71.85%; left: 23.6%; }
+        .uc-2 { top: 71.85%; left: 70.0%; }
+        .uc-3 { top: 77.55%; left: 23.6%; }
+        .uc-4 { top: 77.55%; left: 70.0%; }
+
+        /* 9. FUTURE OF RESEARCH */
+        .future-title { top: 84.65%; left: 0; width: 100%; text-align: center; }
+        .future-body { top: 86.25%; left: 4.5%; width: 89%; color: #111; font-size: 1.34vw; line-height: 1.52; }
+        .future-body p { margin-bottom: 1.15vw; }
+
+        /* 10. SCIENTIFIC SOURCES */
+        .sources-title { top: 90.65%; left: 0; width: 100%; text-align: center; }
+        .sources-body {
+            top: 92.3%;
+            left: 11%;
+            width: 78%;
+            color: #111;
+            font-size: 1.35vw;
+            line-height: 1.52;
+            z-index: 5;
+        }
+        .sources-body p { margin-bottom: 1.0vw; }
+        .sources-body ul { margin: 0 0 1.0vw 1.8vw; }
+        .sources-body li { margin-bottom: 0.75vw; }
+
+        /* 11. FOOTER */
+        .footer-left {
+            top: 97.6%;
+            left: 4.5%;
+            color: #f0f0f0;
+            font-size: 1.3vw;
+            line-height: 1.55;
+            z-index: 5;
+        }
+        .footer-right {
+            top: 97.6%;
+            right: 6%;
+            color: #f0f0f0;
+            font-size: 1.3vw;
+            line-height: 1.55;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <img src="background-layout.jpg" alt="Background" class="bg-full">
+
+        <div class="overlay-layer">
+
+            <!-- 1. HERO -->
+            <div class="block hero-title">
+                <h1>MYCELIUM</h1>
+                <p>The Hidden Science of Fungi</p>
+            </div>
+
+            <nav class="block hero-pills">
+                <a href="#research">Scientific Research</a>
+                <a href="#nature">Fungi and Nature</a>
+                <a href="#medicine">Medicine and Biotechnology</a>
+                <a href="#unusual">Fascinating Facts</a>
+            </nav>
+
+            <!-- 2. INTRO -->
+            <div class="block intro-block">
+                <h2>A world of mushrooms that we do not yet fully understand</h2>
+                <p class="top-text">Mushrooms — is much more than the organisms we see in the forest. They participate in the cycle of substances, interact with plants, produce biologically active substances and open up new opportunities for science.</p>
+                <div class="left-text">
+                    <p>Today, fungi are studied by biologists, doctors, ecologists and engineers. Scientists are interested in how they interact with the environment, whether they can help clean up polluted water and how they can be used to create the materials of the future.</p>
+                    <p>MYCELIUM — is a space where science meets nature and ordinary organisms on first glance open up unusual possibilities.</p>
+                </div>
+            </div>
+
+            <!-- 3. UNDERGROUND -->
+            <div class="block underground-block">
+                <h2>What is hidden underground?</h2>
+                <p>Mycelium — is the basis of fungal life. Most of the living mushroom are hidden from our eyes. It consists of thin threads of — hyphae, which together form the mycelium.</p>
+                <p>It is through the mycelium that the fungus absorbs nutrients and ensures the growth of the fungus. Under favorable conditions, it can form the fruiting body — or the part of it, as mushrooms that we usually see.</p>
+                <p>Mycelium also plays an important role in the interaction of fungi with plants. Some fungi form a mycorrhiza — mutually beneficial relationship with plant roots. Through this connection, fungi receive organic compounds and the plant can absorb water and minerals more efficiently.</p>
+                <h3>Why is this important?</h3>
+                <p>The study of mycelium helps to understand how natural ecosystems function and how different organisms interact. In addition, the properties of mycelium are used in the development of new biomaterial.</p>
+            </div>
+
+            <!-- 4. SCIENTIFIC RESEARCH -->
+            <h2 id="research" class="block research-title">Scientific research</h2>
+
+            <div class="block rc-box rc-1">
+                <h4>Research № 1. A chance discovery that changed medicine</h4>
+                <p>1928 — Alexander Fleming.</p>
+                <p>In 1928, the British bacteriologist Alexander Fleming noticed that some bacteria did not grow around the Penicillium mold colony. This observation led to further study and the discovery of penicillin — the first widely used antibiotic.</p>
+                <p>Later, Howard Florey, Ernst Chain and their colleagues helped develop methods for obtaining and mass use of penicillin.</p>
+                <p>Result: The discovery marked a new era in the treatment of bacterial infections and saved millions of lives.</p>
+            </div>
+
+            <div class="block rc-box rc-2">
+                <h4>Research № 2. Mushrooms that emit light</h4>
+                <p>Direction: Fungal Bioluminescence.</p>
+                <p>Some species of fungi are able to glow in the dark due to biochemical reactions. Special molecules, in particular luciferin, and enzymes that provide light radiation are involved in the process.</p>
+                <p>Scientists are investigating the mechanisms of this phenomenon, its evolutionary significance and the possible application of bioluminescent systems in biotechnology. Result: Research helps to better understand the natural mechanisms of light emission and helps create plans for biological experiments.</p>
+            </div>
+
+            <div class="block rc-box rc-3">
+                <h4>Research № 3. Materials grown from mushrooms</h4>
+                <p>Direction: Mycology and materials science.</p>
+                <p>Mycelium can bind particles of plant raw materials, forming light and dense structures. Researchers are studying its strength, thermal insulation properties, fire resistance and decomposition capacity.</p>
+                <p>Experimental and commercial examples of packaging, acoustic materials for interiors and design are already produced on the basis of such technologies.</p>
+                <p>Result: Fungal mycelium can be an alternative to individual traditional materials, but its properties and environmental impact must be evaluated for each specific application.</p>
+            </div>
+
+            <div class="block rc-box rc-4">
+                <h4>Research № 4. Can mushrooms clean the environment?</h4>
+                <p>Direction: Mycoremediation (environmental research).</p>
+                <p>Some fungi are able to break down complex organic compounds due to the enzymes they release into the environment. Therefore, scientists are investigating the possibility of using mushrooms to clean soils and water from individual pollutants.</p>
+                <p>This direction is called mycoremediation. It is being studied as a potential addition to traditional cleaning methods. Result: Laboratory studies demonstrate the potential of some fungi, but the effectiveness depends on the type of pollution, environmental conditions and the specific type of fungus.</p>
+            </div>
+
+            <!-- 5. HOW MUSHROOMS HELP NATURE -->
+            <div id="nature" class="block nature-block">
+                <div class="nature-top">
+                    <h2>How mushrooms help nature</h2>
+                    <p>Fungi are an essential part of natural ecosystems. Without them, the processes of decomposing organic matter and returning nutrients to the environment would be different.</p>
+                </div>
+                <div class="nature-left">
+                    <p><strong>Decomposition of organic matter</strong><br>Many fungi decompose wood, fallen leaves and other organic materials. Using enzymes, they break down complex compounds, including cellulose and lignin. As a result, nutrients return to the soil in an accessible form.</p>
+                    <p><strong>Partnership with Plants</strong><br>Fungi that form mycorrhizae can help plants absorb water and minerals from the soil. In return, plants provide fungi with organic compounds produced during photosynthesis.</p>
+                    <p><strong>Supporting Biodiversity</strong><br>Fungi are a food source for some animals, a habitat for microorganisms, and partners of many plants. They also influence soil composition and the functioning of natural ecosystems.</p>
+                    <p><strong>Potential for Environmental Cleaning</strong><br>Certain fungal species are being studied for their ability to break down some pollutants. In the future, these methods may complement technologies used to restore contaminated soils and industrial sites.</p>
+                </div>
+            </div>
+
+            <!-- 6. MEDICINE -->
+            <div id="medicine" class="block medicine-title">
+                <h2 class="outlined-header">Mushrooms in medicine</h2>
+            </div>
+            <div class="block medicine-body">
+                <p><strong>From a Natural Substance to a Medicine</strong></p>
+                <p>Fungi produce a variety of chemical compounds, some of which have biological activity. Some of these molecules have become the basis for developing important medicines.</p>
+                <p>The most famous example is penicillin, which inhibits the formation of the cell wall in susceptible bacteria. This is why it is effective against certain bacterial infections, but it does not treat viral diseases.</p>
+                <p>Scientists are also studying other fungal compounds that may affect the immune system, metabolism, or cell growth. However, discovering an active substance does not automatically mean that it is a safe and effective medicine for humans.</p>
+                <p><strong>How are Medicines Made from Fungi?</strong></p>
+                <ul>
+                    <li>Scientists identify an organism that produces a promising compound</li>
+                    <li>They isolate and study the compound in a laboratory</li>
+                    <li>They test its biological activity and potential toxicity</li>
+                    <li>If the compound is sufficiently justified, preclinical and clinical trials are conducted</li>
+                    <li>If its safety and efficacy are confirmed, the medicine may undergo the approval and registration process.</li>
+                </ul>
+                <p>This process shows how observing nature can become the starting point for an important medical discovery.</p>
+            </div>
+
+            <!-- 7. BIOTECHNOLOGY -->
+            <div class="block biotech-title">
+                <h2 class="outlined-header">Fungi of the future biotechnology</h2>
+            </div>
+            <div class="block biotech-body">
+                <p><strong>Can We Grow Materials Instead of Manufacturing Them?</strong></p>
+                <p>Modern biotechnology uses fungi not only as part of living organisms. Its ability to form a branching structure makes it possible to use fungal threads to bind plant waste and create new materials.</p>
+                <p><strong>Eco-Friendly Packaging.</strong> Mycelium-based materials can replace some types of polystyrene packaging. They are grown in molds to achieve the desired size and shape.</p>
+                <p><strong>Construction and Design.</strong> Lightweight mycelium-based materials are being studied for use in thermal insulation, acoustic panels, and interior design elements.</p>
+                <p><strong>Leather Alternatives.</strong> Some companies are developing materials from fungal biomass to produce accessories and design products.</p>
+                <p>An important limitation: Not all fungal materials are automatically more environmentally friendly than conventional materials. Factors such as production energy, additives, durability, recyclability, and decomposition conditions must be considered.</p>
+            </div>
+
+            <!-- 8. UNUSUAL PROPERTIES -->
+            <h2 id="unusual" class="block unusual-title">Unusual properties of mushrooms</h2>
+
+            <div class="block uc-box uc-1">
+                <h4>Bioluminescence Some fungi emit a greenish</h4>
+                <p>light as a result of chemical reactions in their cells. The reasons for this phenomenon vary, and its role in nature is still being studied.</p>
+            </div>
+
+            <div class="block uc-box uc-2">
+                <h4>Fungi That Change Insect Behavior</h4>
+                <p>Some parasitic fungi, including species of the genus Ophiocordyceps, influence the behavior of certain insects. This helps the fungi spread their spores, although the mechanisms vary depending on the species.</p>
+            </div>
+
+            <div class="block uc-box uc-3">
+                <h4>Giant Fungal Organisms Some fungi of the</h4>
+                <p>genus Armillaria form enormous underground mycelial organisms. One well-known example was discovered in Oregon, USA. It covers an area of several square kilometers.</p>
+            </div>
+
+            <div class="block uc-box uc-4">
+                <h4>Fungi Have No Brain, Yet They Respond to Their Environment</h4>
+                <p>Fungi can change their direction of growth in response to light, moisture, chemicals, and other stimuli. However, these responses are not evidence that fungi think or possess consciousness.</p>
+            </div>
+
+            <!-- 9. FUTURE OF RESEARCH -->
+            <div class="block future-title">
+                <h2 class="outlined-header">The future of mushroom research</h2>
+            </div>
+            <div class="block future-body">
+                <p>Fungi remain an important subject of scientific research because their properties can be applied in various fields. Scientists help scientists study how fungal cells function, biochemists explore new active compounds, and materials scientists develop mycelium-based materials.</p>
+                <p>In the future, fungal research may contribute to the development of new medicines, the growth of eco-friendly industries, and the improvement of environmental protection technologies.</p>
+                <p>At the same time, a scientific approach requires testing every hypothesis, repeating experiments, and independently confirming the results.</p>
+                <p>The most important discoveries begin with a question. And sometimes, the answer is hidden right beneath our feet.</p>
+            </div>
+
+            <!-- 10. SCIENTIFIC SOURCES -->
+            <div class="block sources-title">
+                <h2 class="outlined-header">Scientific sources</h2>
+            </div>
+            <div class="block sources-body">
+                <p>To make the material truly scientific, it is important to include links to original sources at the end of each article. The following publications can be used for the topics discussed:</p>
+                <ul>
+                    <li>Fleming, A. (1929). On the Antibacterial Action of Cultures of a Penicillium, with Special Reference to Their Use in the Isolation of B. influenzae. British Journal of Experimental Pathology.</li>
+                    <li>Hyde, K. D., et al. (2019). The Amazing Potential of Fungi: 50 Ways We Can Exploit Fungi Industrially. Fungal Diversity.</li>
+                    <li>Grimm, D., &amp; Wösten, H. A. B. (2018). Mushroom Cultivation in the Circular Economy. Applied Microbiology and Biotechnology.</li>
+                </ul>
+                <p>Review articles on mycorrhizae, mycoremediation, and mycelium-based biomaterials published in scientific journals such as Nature, Science, and PLOS can also be useful sources.</p>
+            </div>
+
+            <!-- 11. FOOTER -->
+            <div class="block footer-left">
+                Authors: Sofia Lytvynenko<br>
+                Ksenia Gural<br>
+                Kira Demyna<br>
+                Volodymyrska Masha
+            </div>
+            <div class="block footer-right">
+                Social networks:<br>
+                https://www.instagram.com/mycelium...<br>
+                https://www.tiktok.com/@mycelium...<br>
+                https://t.me/mycelium...
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
